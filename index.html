@@ -2909,30 +2909,38 @@ main::-webkit-scrollbar{
     /* =====================================================
    *   作品展示数据
    * ===================================================== */
-  var WORKS = [
+    var WORKS = [
     {
       id: 'project-alpha',
       title: 'Project Alpha',
       desc: '一个独立游戏 / 2027',
       cover: 'show/cover/favicon.png', 
       longDesc: '这里是 Project Alpha 的详细说明。\n\n可以写游戏的核心玩法、开发历程、使用的引擎等。',
-      downloadUrl: '#' // 没有下载链接就留空或写 '#'
+      links: [
+        { name: 'GitHub', url: 'https://github.com/LDCRsddh' },
+        { name: 'Steam', url: '#' }
+      ]
     },
     {
       id: 'JianLai Mod',
       title: 'JianLai Mod',
       desc: 'minecraft个人游戏模组 / 2026',
       cover: 'show/cover/1.png',
-      longDesc: '这里是 Mod Beta 的详细说明。',
-      downloadUrl: 'https://github.com/LDCRsddh/LDCRsddh.github.io/releases/tag/JianLaiMod'
+      longDesc: '模组详述《剑来JL》以玄重尺为核，围绕「剑意」（0~9999）构建整套剑修体系。\n\n核心机制——剑意：击杀敌对生物按公式涨意（越危险的维度与难度涨得越快），施放空间斩也会 +1；剑意是基础：凝飞剑、召归宗剑、御风续飞、静息回血、发动剑劫都靠它。背包持尺时 HUD 出现第二条经验条样式的剑意条，剑劫阈值有红色刻线提示。\n\n技能（持 剑来•万雷 玄重尺）：左手蓄力放「空间斩」剑气波光（宽 1.7~6 格、99999 真伤）；\n\n右手蓄力召唤九霄「天地剑爆」巨剑砸落，落点六芒星阵法指示、坑洞与飞剑齐发；\n\nJ 键「天地剑劫」——五道环阵逐层点亮、雷云漩涡局部转天、24~48 柄虚剑，t² 俯冲吻地后紫色光球按真实球体吞掉 45 格地形，全程镜头震动+逐拍落雷，结算后掉落携带剑意的残剑；\n\nK「万剑归宗」从错时裂缝刺出至多 16 柄飞剑锁敌扑杀；\n\nP「御风」足下生剑零惯性飞行；\n\nI/O 管理 4~12 柄「阵眼剑」环绕自动索敌；\n\nG「静息」以意养血。所有技能均无法破坏剑域方块（r58#5 闸门 JianLaiSwordDomain.isProtectedBlock）。\n\n被动：持尺即享抗性提升Ⅳ与「破暗净秽」（免疫坚守者黑暗、凋零骷髅凋零Ⅱ）。\n\n待机演出：站桩一分钟 45% 概率「甩剑」。\n\n遗迹——剑域·剑冢：要塞宝箱可开出「玄古书」；手持它右键远古城市传送门框架，触发半径 80 格的剑域：苏醒 30 秒 → 侵蚀（15 种剑域方块由远及近替换，幽匿感测体随机亮起）→ 剑冢自地下 8 格升起 → 紫色渐变粒子阶梯从地面一路铺上祭坛。祭坛为 5×5 雷劫岩环+玄色石外圈+四角石墙，中心宝箱藏「剑柄×1」「铸尺书×1」；两件都取出后九团紫光环入体，一次性奖励 2560 剑意。剑域内三式插剑（正插/斜插/十字）靠近 3 格每秒回馈 20~40 剑意。\n\n物品链：玄古书（大师图书管理员 10%±5% 概率上架，64 绿宝石）→ 触发剑域 → 剑柄 + 天/地/玄/墨四种雷矿 → 工作台十字铸造「玄重尺」；要塞奖励箱给「剑来•万雷」附魔（附到其他武器 = 耐久×4、攻速+250% 的基础强化）；剑劫掉落的各材质残剑一次使用携意，两把不足 81 意可熔炼合意、两把均 ≥81 可重铸玄重尺；尺在背包不带在手时化作实体随身悬浮跟随。',
+      links: [
+        { name: 'GitHub Release', url: 'https://github.com/LDCRsddh/LDCRsddh.github.io/releases/tag/jianlai-r63' },
+        { name: 'MCBBS', url: '#' }
+      ]
     },
     {
       id: 'rhys-usebox',
       title: 'Rhys Usebox',
       desc: '效率小工具 / 2026',
-      cover: 'show/cover/favicon.png', // 确保路径正确
+      cover: 'show/cover/favicon.png',
       longDesc: 'Rhys Usebox 是一个专注于提升效率的小工具集合。\n\n包含快速启动、剪贴板管理等功能。',
-      downloadUrl: 'https://github.com/LDCRsddh/LDCRsddh.github.io/releases/tag/RhysUsebox' // 建议改为固定页面链接
+      links: [
+        { name: 'GitHub Release', url: 'https://github.com/LDCRsddh/LDCRsddh.github.io/releases/tag/RhysUsebox-4.2.0' }
+      ]
     }
   ];
 
@@ -2985,10 +2993,14 @@ main::-webkit-scrollbar{
     
     html += '<div class="work-detail-desc">' + escapeHtml(work.longDesc || work.desc) + '</div>';
     
-    if (work.downloadUrl && work.downloadUrl !== '#') {
-      html += '<div class="tool-actions" style="margin-bottom:0;">' +
-                '<a class="tool-btn" href="' + escapeAttr(work.downloadUrl) + '" target="_blank" rel="noopener">前往下载 / 访问</a>' +
-              '</div>';
+    if (work.links && work.links.length > 0) {
+      html += '<div class="tool-actions" style="margin-bottom:0; gap: 12px;">';
+      work.links.forEach(function (link) {
+        if (link.url) {
+          html += '<a class="tool-btn" href="' + escapeAttr(link.url) + '" target="_blank" rel="noopener">' + escapeHtml(link.name) + '</a>';
+        }
+      });
+      html += '</div>';
     }
     
     contentEl.innerHTML = html;
@@ -3459,6 +3471,7 @@ main::-webkit-scrollbar{
       if (name === 'doc-detail') prepareDocDetail(param);
       if (name === 'tool-detail') prepareToolDetail(param);
       if (name === 'pics') renderShow(currentShowTab); // 原来这里是 show
+      if (name === 'show') renderWorkList(); 
       if (name === 'work-detail') prepareWorkDetail(param);
 
 
