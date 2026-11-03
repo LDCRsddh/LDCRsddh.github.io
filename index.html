@@ -3469,8 +3469,10 @@ main::-webkit-scrollbar{
       /* 再准备新内容（顺序不能反，否则 loading 会被清掉） */
       if (name === 'doc') renderDocList();
       if (name === 'doc-detail') prepareDocDetail(param);
+      if (name === 'tool') renderToolList();         // ← 补上这行
       if (name === 'tool-detail') prepareToolDetail(param);
-      if (name === 'pics') renderShow(currentShowTab); // 原来这里是 show
+      if (name === 'drop') renderDropList();         // ← 补上这行
+      if (name === 'pics') renderShow(currentShowTab);
       if (name === 'show') renderWorkList(); 
       if (name === 'work-detail') prepareWorkDetail(param);
 
